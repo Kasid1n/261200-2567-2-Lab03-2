@@ -8,17 +8,21 @@ public class Patient {
     private int phoneNumber;
     public Patient(int id,String name,int birthYear, double height,double weight,String bloodGroup,int phoneNumber){
         this.name = name;
-        if(birthYear <= 0||height<=0||weight<=0){
-            System.out.println("The given data of "+name+" is invalid");
+        if(bloodGroup=="A"||bloodGroup=="B"||bloodGroup=="AB"||bloodGroup=="O") {
+            if (birthYear > 0 || height > 0 || weight > 0) {
+                this.id = id;
+                this.birthYear = birthYear;
+                this.height = height;
+                this.weight = weight;
+                this.bloodGroup = bloodGroup;
+                this.phoneNumber = phoneNumber;
+
+            } else {
+                System.out.println("The given data of " + name + " is invalid");
+            }
         }
         else{
-
-            this.id = id;
-            this.birthYear= birthYear;
-            this.height= height;
-            this.weight= weight;
-            this.bloodGroup= bloodGroup;
-            this.phoneNumber=phoneNumber;
+            System.out.println("The given data of " + name + " is invalid");
         }
 //        else {
 //            this.birthYear= birthYear;
@@ -76,17 +80,22 @@ public class Patient {
         return currentYear-getBirthYear();
     }
     public void displayDetails(int currentYear) {
-        if(birthYear <= 0||height<=0||weight<=0){
-            System.out.println("There is no data of "+getName());
+        if(bloodGroup=="A"||bloodGroup=="B"||bloodGroup=="AB"||bloodGroup=="O") {
+            if (birthYear > 0 || height > 0 || weight > 0) {
+                System.out.println("Patient Name: " + getName());
+                System.out.println("Patient Age: " + getAge(currentYear));
+                System.out.println("Patient Height (cm): " + getHeight());
+                System.out.println("Patient Weight (kg): " + getWeight());
+                System.out.println("Patient BMI: " + getBMI(getHeight(), getWeight()));
+                System.out.println("Patient Phone Number: " + getPhoneNumber());
+                System.out.println("Patient BloodType: " + getBloodGroup());
+
+            } else {
+                System.out.println("There is no data of " + getName());
+            }
         }
-        else {
-            System.out.println("Patient Name: " + getName());
-            System.out.println("Patient Age: " + getAge(currentYear));
-            System.out.println("Patient Height (cm): " + getHeight());
-            System.out.println("Patient Weight (kg): " + getWeight());
-            System.out.println("Patient BMI: "+ getBMI(getHeight(),getWeight()));
-            System.out.println("Patient Phone Number: "+ getPhoneNumber());
-            System.out.println("Patient BloodType: "+ getBloodGroup());
+        else{
+            System.out.println("There is no data of " + getName());
         }
     }
     public double getBMI(double height, double weight){
